@@ -92,7 +92,8 @@ app.use(express.static("public"));
 
 app.use(async (req, res) => {
   try {
-    let url = new URL(req.originalUrl, `http://${req.headers.host}`);
+    const host = req.headers.host || 'localhost:6237';
+    let url = new URL(req.originalUrl, `http://${host}`);
     let gclid = url.searchParams.get("gclid");
     let gbraid = url.searchParams.get("gbraid");
 
